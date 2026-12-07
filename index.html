@@ -161,7 +161,7 @@ button:active{transform:translateY(3px);box-shadow:0 1px 0 #b8962e}
   <button class="play" id="playb">スタート</button>
   <div class="dock">
     <button class="pill" id="pickb"><i>☰</i>面を選ぶ</button>
-    <button class="pill" id="starb"><i>★</i><span id="hstar">0 / 300</span></button>
+    <button class="pill" id="starb"><i>🍗</i><span id="hstar">0 / 300</span></button>
   </div>
 </div>
 <div class="app" id="game">
@@ -184,34 +184,34 @@ button:active{transform:translateY(3px);box-shadow:0 1px 0 #b8962e}
 var COLS=11,ROWS=14,S=60,GRID=[[8,10],[8,11],[9,11],[9,12],[10,12],[10,13],[10,13],[11,14],[11,14],[12,16],[12,16],[13,17],[13,17],[13,18],[14,18],[14,19],[14,19],[14,20]];
 var COLORS=["#ffe08a","#c9b6ff","#ffb8d1","#a8e6cf","#9fd8ff","#ffd1a1","#e3f5a8","#d9c2f0"];
 var DIRS=[[1,0],[-1,0],[0,1],[0,-1]];
-var TOTAL=100,level=1,hearts=3,arrows=[],occ={},busy=false,hints=3,maxLevel=1,stars={},pend=null;
-var WN=["WARM UP","NEON CITY","RUSH HOUR","GRIDLOCK","SPEED LANE","TUNNEL RUN","NIGHT RUN","CRAZY MAZE","DEAD END","FREEDOM"];
+var TOTAL=100,level=1,arrows=[],occ={},busy=false,hints=3,maxLevel=1,stars={},pend=null;
+var WN=["HATCHLING","SLITHER","TANGLED","COILED","BURROW","VIPER NEST","MOONLIT","TWISTED","BIG BOA","KING COBRA"];
 var I18N={
-ja:{start:"スタート",levels:"面を選ぶ",pickT:"面を選ぶ",starsT:"集めた星",close:"閉じる",home:"ホーム",newb:"盤面を変える",
+ja:{start:"スタート",levels:"面を選ぶ",pickT:"面を選ぶ",starsT:"集めた🍗",close:"閉じる",home:"ホーム",newb:"盤面を変える",
 hintF:function(n){return "手がかり("+n+")"},chapR:function(n){return "第"+n+"章"},chapH:function(n,m){return "第"+n+"章 "+m},lvlF:function(n){return "第"+n+"面"},
 unit:"面",ofT:"全100面中",nextF:function(n){return "次の章まで あと "+n+" 面"},allDone:"全面クリアしました",
 tapMsg:"へびをタップすると、頭の向きに抜けます",block:"ほかのへびが邪魔をしています",hintMsg:"光っているへびは、抜けます",loading:"準備中…",
-note:"1つの章は10面で、星は1面に最大3つ、1章で最大30個です。<br>10章で合計300個になります。やり直して星を増やすこともできます。",
+note:"1つの章は10面です。命の🍗は次の面にも引き継がれ、ミスすると1つ減ります(ミスなしでクリアすると1つ回復)。<br>ミスが少ないほど、1面で最大3つの🍗を集められます(合計300個)。やり直して増やすこともできます。",
 settings:"設定",priv:"プライバシーポリシー",langL:"言語",perfect:"PERFECT!",clearF:function(n){return "第"+n+"面 クリア"},chDoneF:function(n,m){return "第"+n+"章 "+m+" 完了!"},
-nextLv:"次の面へ",allT:"全面クリア!",allSF:function(t){return "全100面を抜けました\n集めた星 "+t+" / 300"},sorry:"おしい!",sorryS:"もう一度、挑戦しよう",retry:"もう一度",
+nextLv:"次の面へ",allT:"全面クリア!",allSF:function(t){return "全100面を抜けました\n集めた🍗 "+t+" / 300"},sorry:"おしい!",sorryS:"命がなくなりました。この面をやり直します\n(この面でもらえる🍗は1つになります)",healF:"命が1つ回復!",lifeMsg:"命の🍗は、次の面にも引き継がれます",retry:"もう一度",
 rowF:function(n,m){return "第"+n+"章 "+m},
 praise:[["いい調子!","ナイス!","スムーズ!","その調子!"],["さすが!","冴えてる!","お見事!","ナイスプレイ!"],["すごい!","強い!","読みが鋭い!","やるね!"],["達人級!","神ってる!","最強!","伝説!"]]},
-en:{start:"START",levels:"Levels",pickT:"Select Level",starsT:"Stars",close:"Close",home:"Home",newb:"New board",
+en:{start:"START",levels:"Levels",pickT:"Select Level",starsT:"Collected 🍗",close:"Close",home:"Home",newb:"New board",
 hintF:function(n){return "Hint ("+n+")"},chapR:function(n){return "CHAPTER "+n},chapH:function(n,m){return "Chapter "+n+" · "+m},lvlF:function(n){return "Level "+n},
 unit:"",ofT:"of 100 levels",nextF:function(n){return n+(n===1?" level":" levels")+" to next chapter"},allDone:"All levels cleared!",
 tapMsg:"Tap a snake to slide it out the way its head points",block:"Another snake is in the way",hintMsg:"The glowing snake can slide out",loading:"Loading…",
-note:"Each chapter has 10 levels, and each level gives up to 3 stars (30 per chapter).<br>There are 300 stars in total. Replay levels to earn more.",
+note:"Each chapter has 10 levels. Your 🍗 lives carry over to the next level and drop by 1 with each mistake (a mistake-free clear restores 1).<br>The fewer mistakes, the more 🍗 you collect: up to 3 per level, 300 in total. Replay levels to earn more.",
 settings:"Settings",priv:"Privacy Policy",langL:"Language",perfect:"PERFECT!",clearF:function(n){return "Level "+n+" clear"},chDoneF:function(n,m){return "Chapter "+n+" "+m+" complete!"},
-nextLv:"Next level",allT:"All Clear!",allSF:function(t){return "You cleared all 100 levels\nStars collected "+t+" / 300"},sorry:"So close!",sorryS:"Give it another try",retry:"Retry",
+nextLv:"Next level",allT:"All Clear!",allSF:function(t){return "You cleared all 100 levels\n🍗 collected "+t+" / 300"},sorry:"So close!",sorryS:"Out of lives. Retry this level.\n(This level will give 1 🍗)",healF:"+1 life!",lifeMsg:"Your 🍗 lives carry over to the next level",retry:"Retry",
 rowF:function(n,m){return "Ch. "+n+" "+m},
 praise:[["Nice!","Smooth!","Good start!","Keep going!"],["Sharp!","Well played!","Great job!","Clean!"],["Awesome!","Brilliant!","Sharp mind!","Impressive!"],["Master!","Legendary!","Unstoppable!","Genius!"]]},
-es:{start:"JUGAR",levels:"Niveles",pickT:"Elegir nivel",starsT:"Estrellas",close:"Cerrar",home:"Inicio",newb:"Nuevo tablero",
+es:{start:"JUGAR",levels:"Niveles",pickT:"Elegir nivel",starsT:"🍗 recogidos",close:"Cerrar",home:"Inicio",newb:"Nuevo tablero",
 hintF:function(n){return "Pista ("+n+")"},chapR:function(n){return "CAPÍTULO "+n},chapH:function(n,m){return "Capítulo "+n+" · "+m},lvlF:function(n){return "Nivel "+n},
 unit:"",ofT:"de 100 niveles",nextF:function(n){return "Próximo capítulo en "+n+(n===1?" nivel":" niveles")},allDone:"¡Todos los niveles superados!",
 tapMsg:"Toca una serpiente para sacarla hacia donde apunta su cabeza",block:"Otra serpiente está bloqueando",hintMsg:"La serpiente brillante puede salir",loading:"Cargando…",
-note:"Cada capítulo tiene 10 niveles y cada nivel da hasta 3 estrellas (30 por capítulo).<br>Hay 300 estrellas en total. Repite niveles para ganar más.",
+note:"Cada capítulo tiene 10 niveles. Tus 🍗 de vida pasan al siguiente nivel y bajan 1 con cada error (un nivel sin errores devuelve 1).<br>Cuantos menos errores, más 🍗 consigues: hasta 3 por nivel, 300 en total. Repite niveles para ganar más.",
 settings:"Ajustes",priv:"Política de privacidad",langL:"Idioma",perfect:"¡PERFECTO!",clearF:function(n){return "Nivel "+n+" superado"},chDoneF:function(n,m){return "¡Capítulo "+n+" "+m+" completado!"},
-nextLv:"Siguiente nivel",allT:"¡Todo superado!",allSF:function(t){return "Superaste los 100 niveles\nEstrellas "+t+" / 300"},sorry:"¡Casi!",sorryS:"Inténtalo de nuevo",retry:"Reintentar",
+nextLv:"Siguiente nivel",allT:"¡Todo superado!",allSF:function(t){return "Superaste los 100 niveles\n🍗 recogidos "+t+" / 300"},sorry:"¡Casi!",sorryS:"Sin vidas. Reintenta este nivel.\n(Este nivel dará 1 🍗)",healF:"¡+1 vida!",lifeMsg:"Tus 🍗 de vida pasan al siguiente nivel",retry:"Reintentar",
 rowF:function(n,m){return "Cap. "+n+" "+m},
 praise:[["¡Bien!","¡Genial!","¡Buen inicio!","¡Sigue así!"],["¡Qué ojo!","¡Bien jugado!","¡Excelente!","¡Limpio!"],["¡Increíble!","¡Brillante!","¡Mente aguda!","¡Impresionante!"],["¡Maestro!","¡Legendario!","¡Imparable!","¡Genio!"]]}
 };
@@ -272,7 +272,7 @@ function playTap(){
 }
 // ボタン類のタップ: 矢印より少し低く控えめ
 function playUi(){var j=1+(Math.random()-0.5)*0.04;tone({freq:620*j,freqEnd:450*j,duration:0.07,volume:0.14})}
-// クリア: ド・ミ・ソ・高いドのアルペジオ(星1=3音、星2=4音、星3=4音+キラキラ)
+// クリア: ド・ミ・ソ・高いドのアルペジオ(🍗1=3音、🍗2=4音、🍗3=4音+キラキラ)
 function playClear(n){
   var notes=[523,659,784,1047],cnt=n<=1?3:4;
   for(var i=0;i<cnt;i++){
@@ -294,24 +294,27 @@ function playHint(){
   tone({freq:1175,duration:0.06,volume:0.14});
   tone({freq:1568,start:0.07,duration:0.08,volume:0.14});
 }
-// 矢が飛ぶ「シュッ」: 体が抜けていく動き(だんだん加速)にぴったり合わせて鳴らす。
-// 風切りノイズの音程と音量が速さに合わせて上がり続け、抜け切った瞬間に「スパッ」と切れる。
-// 毎回、音の高さ・鋭さ・重さ(ヘビの長さ)・左右の位置が少しずつ変わる。
-var nzBuf=null;
+// 矢が飛ぶ「シュッ」: 短くキレのある音(短いヘビ約0.17秒、長いヘビほど少し長く最大約0.42秒)。
+// 連続で抜けると、1回ごとに半音ずつ音が上がる(0.8秒以内に次を抜いた場合・最大6回分)。
+// 高音とノイズは控えめにして、丸みのある空気感+短い余韻にし、連打しても耳が疲れにくくしてある。
+var nzBuf=null,chainN=0,chainT=0;
 function playWhoosh(sec,len,p0,p1){
   if(!sndOn||!actx)return null;
   try{
-    var t=actx.currentTime+0.01,tail=0.07,total=sec+tail,N=Math.max(24,Math.round(total*60)),i;
+    sec=Math.min(0.42,0.17+0.03*Math.max(0,len-2));
+    var nowMs=Date.now();chainN=(nowMs-chainT<800)?Math.min(chainN+1,6):0;chainT=nowMs;
+    var pk=Math.pow(1.0595,chainN);
+    var t=actx.currentTime+0.01,tail=0.06,total=sec+tail,N=Math.max(24,Math.round(total*60)),i;
     if(!nzBuf){nzBuf=actx.createBuffer(1,actx.sampleRate*1,actx.sampleRate);var d=nzBuf.getChannelData(0);for(i=0;i<d.length;i++)d[i]=Math.random()*2-1}
-    var j=0.85+Math.random()*0.3,q1=1.1+Math.random()*0.9,lo=650*j,hi=(3600+Math.random()*1800)*j;
+    var j=0.85+Math.random()*0.3,q1=0.8+Math.random()*0.5,lo=600*j*pk,hi=(2400+Math.random()*900)*j*pk;
     var fc=new Float32Array(N),fw=new Float32Array(N),gc=new Float32Array(N);
     for(i=0;i<N;i++){
       var tau=total*i/(N-1),sp,env;
-      if(tau<=sec){var u=tau/sec,v=0.3+1.4*u;sp=u;env=Math.pow(v/1.7,2)}   // 動きの速さ(0.3→1.7)に比例
+      if(tau<=sec){var u=tau/sec,v=0.3+1.4*u;sp=u;env=Math.pow(v/1.7,1.5)}   // 動きの速さ(0.3→1.7)に比例
       else{sp=1;env=Math.pow(1-(tau-sec)/tail,2)}                             // 抜けた瞬間にスパッと切る
       fc[i]=lo+(hi-lo)*Math.pow(sp,1.2);fw[i]=fc[i]*1.5;gc[i]=env;
     }
-    var out=actx.createGain(),dest=out;
+    var out=actx.createGain(),dest=out;out.gain.value=0.85;
     out.connect(master);
     var pan=null;
     if(actx.createStereoPanner){pan=actx.createStereoPanner();pan.pan.setValueAtTime(p0||0,t);pan.pan.linearRampToValueAtTime(p1||0,t+sec);pan.connect(out);dest=pan}
@@ -324,19 +327,19 @@ function playWhoosh(sec,len,p0,p1){
     }
     // 風を切る本体(帯域ノイズが上へ駆け上がる)
     var bp=actx.createBiquadFilter();bp.type="bandpass";bp.Q.value=q1;bp.frequency.setValueCurveAtTime(fc,t,total);
-    layer(bp,1.6);
+    layer(bp,1.1);
     // 矢の「ヒュー」という細い笛のような鳴り(狭い帯域)
-    var bp2=actx.createBiquadFilter();bp2.type="bandpass";bp2.Q.value=9+Math.random()*5;bp2.frequency.setValueCurveAtTime(fw,t,total);
-    layer(bp2,1.0);
+    var bp2=actx.createBiquadFilter();bp2.type="bandpass";bp2.Q.value=5+Math.random()*3;bp2.frequency.setValueCurveAtTime(fw,t,total);
+    layer(bp2,0.35);
     // 体の重み(長いヘビほど少し低い「ボッ」が加わる)
     var lp=actx.createBiquadFilter();lp.type="lowpass";lp.frequency.value=500+Math.random()*400;
     layer(lp,0.25+0.07*Math.min(len,8));
     ns.start(t,Math.random()*0.9);ns.stop(t+total+0.05);
     // 抜けた瞬間のキレのある「ッ」(高い帯域の一瞬のノイズ)
     var n2=actx.createBufferSource();n2.buffer=nzBuf;
-    var hp=actx.createBiquadFilter();hp.type="highpass";hp.frequency.value=4000+Math.random()*1500;
+    var hp=actx.createBiquadFilter();hp.type="highpass";hp.frequency.value=2500+Math.random()*800;
     var tg=actx.createGain();tg.gain.setValueAtTime(0.0001,t+sec);
-    tg.gain.exponentialRampToValueAtTime(0.5,t+sec+0.005);tg.gain.exponentialRampToValueAtTime(0.0001,t+sec+0.06);
+    tg.gain.exponentialRampToValueAtTime(0.18,t+sec+0.005);tg.gain.exponentialRampToValueAtTime(0.0001,t+sec+0.05);
     n2.connect(hp);hp.connect(tg);tg.connect(dest);n2.start(t+sec,Math.random()*0.9);n2.stop(t+sec+0.08);
     return {ns:ns,n2:n2,out:out};
   }catch(e){return null}
@@ -375,6 +378,12 @@ function buildRing(){
 }
 try{maxLevel=parseInt(localStorage.getItem("arrow-maxlevel")||"1",10)||1}catch(e){}
 try{stars=JSON.parse(localStorage.getItem("arrow-stars")||"{}")||{}}catch(e){stars={}}
+// 命(🍗): 章の中で引き継ぐ。章の最初の面で満タン(MAXL)、ミスで減る。ミスなしクリアで1つ回復。
+var MAXL=5,lives=MAXL,mist=0,failed=false,lifeMap={};
+try{lifeMap=JSON.parse(localStorage.getItem("arrow-lives")||"{}")||{}}catch(e){lifeMap={}}
+function chOf(l){return Math.ceil(l/10)}
+function saveLives(){lifeMap[chOf(level)]=lives;try{localStorage.setItem("arrow-lives",JSON.stringify(lifeMap))}catch(e){}}
+function resolveLives(){var n=lifeMap[chOf(level)];return(level%10===1||!(n>0))?MAXL:Math.min(n,MAXL)}
 function doneCount(){return Object.keys(stars).length}
 function starTotal(){var t=0;for(var k in stars)t+=stars[k]||0;return t}
 var $=function(id){return document.getElementById(id)};
@@ -548,7 +557,7 @@ function rebuildOcc(){
 }
 function el(name,attrs){var e=document.createElementNS(NS,name);for(var k in attrs)e.setAttribute(k,attrs[k]);return e}
 var SPOT={"#ffe08a":"#e0a93c","#c9b6ff":"#8d74e6","#ffb8d1":"#e87fa6","#a8e6cf":"#4fb894","#9fd8ff":"#4a9fdc","#ffd1a1":"#e8934a","#e3f5a8":"#a6cc48","#d9c2f0":"#b07cd8"};
-function foodHTML(n){var h="";for(var i=0;i<3;i++)h+='<svg class="fi" viewBox="0 0 24 24"><use href="#'+(i<n?"dr":"bn")+'"/></svg>';return h}
+function foodHTML(n,cap){cap=cap||3;var h="";for(var i=0;i<cap;i++)h+='<svg class="fi" viewBox="0 0 24 24"><use href="#'+(i<n?"dr":"bn")+'"/></svg>';return h}
 function snakeShape(a,P,s,amp,tt){
   var cum=[0],i;for(i=1;i<P.length;i++)cum.push(cum[i-1]+Math.abs(P[i][0]-P[i-1][0])+Math.abs(P[i][1]-P[i-1][1]));
   var bl=(a.cells.length-1)*S;
@@ -590,17 +599,17 @@ function blocked(a){
 }
 function hud(){
   $("lvb").textContent=tr("lvlF",level);$("wd").textContent=tr("chapH",Math.ceil(level/10),WN[Math.ceil(level/10)-1]);
-  $("hp").innerHTML=foodHTML(hearts);
+  $("hp").innerHTML=foodHTML(lives,MAXL);
 }
 function say(t){$("msg").textContent=t}
 function tap(a,g){
   if(busy||a.gone)return;
   if(blocked(a)){
     playMiss();
-    hearts--;hud();
+    lives--;mist++;saveLives();hud();
     g.classList.remove("shake");void g.getBoundingClientRect();g.classList.add("shake");
     say(tr("block"));
-    if(hearts<=0){busy=true;pend=setTimeout(function(){pend=null;over()},450)}
+    if(lives<=0){busy=true;pend=setTimeout(function(){pend=null;over()},450)}
     return;
   }
   playTap();
@@ -636,7 +645,7 @@ function hint(){
   say(tr("hintMsg"));
 }
 function openPicker(){
-  var h="";for(var i=1;i<=TOTAL;i++){var n=stars[i]||0;h+='<button class="sm chip" data-l="'+i+'" style="border-color:'+COLORS[Math.floor((i-1)/10)%8]+'"'+(i>maxLevel?" disabled":"")+'>'+i+'<span>'+"★".repeat(n)+"☆".repeat(3-n)+'</span></button>'}
+  var h="";for(var i=1;i<=TOTAL;i++){var n=stars[i]||0;h+='<button class="sm chip" data-l="'+i+'" style="border-color:'+COLORS[Math.floor((i-1)/10)%8]+'"'+(i>maxLevel?" disabled":"")+'>'+i+'<span>'+"🍗".repeat(n)+"·".repeat(3-n)+'</span></button>'}
   $("chips").innerHTML=h;$("picker").classList.add("on");
 }
 function cover(t,s,b,fn,st){
@@ -645,19 +654,23 @@ function cover(t,s,b,fn,st){
   $("cb").onclick=function(){$("cover").classList.remove("on");fn()};
 }
 function clear(){
-  if((stars[level]||0)<hearts){stars[level]=hearts;try{localStorage.setItem("arrow-stars",JSON.stringify(stars))}catch(e){}}
+  var earned=failed?1:Math.max(1,3-mist);   // この面で集める🍗: ミスなし3 / ミス1回2 / ミス2回以上1(命が尽きてやり直した面も1)
+  if((stars[level]||0)<earned){stars[level]=earned;try{localStorage.setItem("arrow-stars",JSON.stringify(stars))}catch(e){}}
   if(level<TOTAL&&level+1>maxLevel){maxLevel=level+1;try{localStorage.setItem("arrow-maxlevel",String(maxLevel))}catch(e){}}
-  playClear(hearts);
+  playClear(earned);
   var P=tr("praise");
   var T=P[level<=3?0:level<=7?1:level<=12?2:3];
-  var ttl=hearts===3?tr("perfect"):T[rnd(T.length)];
-  var st=foodHTML(hearts);
+  var ttl=earned===3?tr("perfect"):T[rnd(T.length)];
+  var healed=(earned===3&&lives<MAXL);if(healed){lives++}saveLives();
+  var st=foodHTML(earned,3);
   if(level>=TOTAL){cover(tr("allT"),tr("allSF",starTotal()),tr("home"),showHome,st);return}
   var sub=tr("clearF",level);
   if(level%10===0)sub+="\n"+tr("chDoneF",level/10,WN[level/10-1]);
-  cover(ttl,sub,tr("nextLv"),function(){level++;start()},st);
+  if(healed)sub+="\n"+tr("healF");
+  cover(ttl,sub,tr("nextLv"),function(){level++;start("new")},st);
 }
-function over(){cover(tr("sorry"),tr("sorryS"),tr("retry"),function(){start()},foodHTML(0))}
+// 命が尽きたら、この面をやり直し(命は3つで再開。この面でもらえる🍗は1つだけ)
+function over(){failed=true;lives=3;saveLives();cover(tr("sorry"),tr("sorryS"),tr("retry"),function(){start("retry")},foodHTML(0,3))}
 function stageBox(){
   var g=$("game"),cs=getComputedStyle(g);
   return [g.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight),
@@ -669,8 +682,10 @@ function fit(){
   var ar=COLS/ROWS,w=Math.min(W,(H-22)*ar+22),h=(w-22)/ar+22;
   $("board").style.width=w+"px";$("board").style.height=h+"px";$("stage").style.height=h+"px";
 }
-function start(){
-  hearts=3;busy=false;setSky(Math.ceil(level/10));
+function start(mode){
+  mode=mode||"new";
+  if(mode==="new"){mist=0;failed=false;lives=resolveLives();saveLives()}else if(mode==="retry"){mist=0}
+  busy=false;setSky(Math.ceil(level/10));
   hints=3;updHint();var gsz=GRID[Math.min(level,GRID.length)-1];COLS=Math.min(gsz[0],11);ROWS=gsz[1];
   var bx=stageBox();if(bx[0]>30&&bx[1]>30)ROWS=Math.max(gsz[1],Math.min(gsz[1]+8,Math.round(COLS*(bx[1]-22)/(bx[0]-22))));
   svg.setAttribute("viewBox","0 0 "+COLS*S+" "+ROWS*S);fit();
@@ -678,7 +693,7 @@ function start(){
   for(var t=0;t<5;t++){var g_=generate(n);if(g_.length>best_.length)best_=g_;if(best_.length>=n)break}
   arrows=best_;rebuildOcc();draw();hud();
   busy=true;setTimeout(function(){busy=false},350);
-  say(level===1?tr("tapMsg"):"");
+  say(level===1?tr("tapMsg"):level===2?tr("lifeMsg"):"");
 }
 // ホーム画面
 var PRAISE=["今日も、ゆっくり進めましょう。","頭の体操の時間です。","一手ずつ、落ち着いて。","続きから、気楽にどうぞ。"];
@@ -708,7 +723,7 @@ svg.addEventListener("pointerdown",function(ev){
 });
 function openStars(){
   var tot=starTotal(),cw=Math.ceil(maxLevel/10);
-  var h='<div class="stot">★ '+tot+' / '+TOTAL*3+'</div><div class="sbar all"><i style="width:'+(tot/(TOTAL*3)*100)+'%"></i></div>';
+  var h='<div class="stot">🍗 '+tot+' / '+TOTAL*3+'</div><div class="sbar all"><i style="width:'+(tot/(TOTAL*3)*100)+'%"></i></div>';
   for(var w=1;w<=10;w++){var t=0;for(var i=(w-1)*10+1;i<=w*10;i++)t+=stars[i]||0;
     var c=w===cw?" cur":(t?"":" z");
     h+='<div class="srow'+c+'"><span>'+tr("rowF",w,WN[w-1])+'</span><div class="sbar"><i style="width:'+(t/30*100)+'%;background:'+COLORS[(w-1)%8]+'"></i></div><b style="color:'+COLORS[(w-1)%8]+'">'+t+' / 30</b></div>'}
@@ -717,7 +732,7 @@ function openStars(){
 function openGame(l){
   $("home").classList.remove("on");$("game").classList.add("on");
   level=l;busy=true;$("msg").textContent=tr("loading");
-  setTimeout(start,40);
+  setTimeout(function(){start("new")},40);
 }
 function idle(){return !$("cover").classList.contains("on")&&!$("picker").classList.contains("on")}
 $("playb").onclick=function(){openGame(maxLevel)};
@@ -725,7 +740,7 @@ $("pickb").onclick=openPicker;
 $("starb").onclick=openStars;
 $("spc").onclick=function(){$("starp").classList.remove("on")};
 $("hintb").onclick=function(){if(idle())hint()};
-$("newb").onclick=function(){if(idle())start()};
+$("newb").onclick=function(){if(idle())start("board")};
 $("homeb").onclick=function(){if(pend||$("picker").classList.contains("on")||$("starp").classList.contains("on")||$("setp").classList.contains("on"))return;showHome()};
 $("pkc").onclick=function(){$("picker").classList.remove("on")};
 $("chips").addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-l]"),l=b&&b.getAttribute("data-l");if(l){$("picker").classList.remove("on");openGame(parseInt(l,10))}});
