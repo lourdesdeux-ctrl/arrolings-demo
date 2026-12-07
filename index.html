@@ -251,8 +251,25 @@ function tone(o){
     osc.start(t);osc.stop(t+dur+0.03);
   }catch(e){}
 }
-// 矢印タップ: ウッドブロックのような「ポコッ」(毎回±3%ゆらす)
-function playTap(){var j=1+(Math.random()-0.5)*0.06;tone({freq:880*j,freqEnd:600*j,duration:0.08,volume:0.22})}
+// 矢印タップ: 「ぽよっ」とした柔らかいポップ音(低めから丸く跳ね上がって、ふわっと落ち着く。毎回±4%ゆらす)
+function playTap(){
+  if(!sndOn||!actx)return;
+  try{
+    var t=actx.currentTime,j=1+(Math.random()-0.5)*0.08;
+    var o=actx.createOscillator(),g=actx.createGain();
+    o.type="sine";
+    o.frequency.setValueAtTime(330*j,t);
+    o.frequency.exponentialRampToValueAtTime(620*j,t+0.07);
+    o.frequency.exponentialRampToValueAtTime(470*j,t+0.18);
+    g.gain.setValueAtTime(0.0001,t);
+    g.gain.exponentialRampToValueAtTime(0.3,t+0.012);
+    g.gain.exponentialRampToValueAtTime(0.12,t+0.09);
+    g.gain.exponentialRampToValueAtTime(0.0001,t+0.2);
+    o.connect(g);g.connect(master);o.start(t);o.stop(t+0.23);
+    // ほんの少しだけ上の倍音を足して、丸いまま存在感を出す
+    tone({freq:660*j,freqEnd:1240*j,duration:0.08,volume:0.035,attack:0.01});
+  }catch(e){}
+}
 // ボタン類のタップ: 矢印より少し低く控えめ
 function playUi(){var j=1+(Math.random()-0.5)*0.04;tone({freq:620*j,freqEnd:450*j,duration:0.07,volume:0.14})}
 // クリア: ド・ミ・ソ・高いドのアルペジオ(星1=3音、星2=4音、星3=4音+キラキラ)
@@ -277,7 +294,58 @@ function playHint(){
   tone({freq:1175,duration:0.06,volume:0.14});
   tone({freq:1568,start:0.07,duration:0.08,volume:0.14});
 }
-function playSlither(){if(!sndOn||!actx)return;try{var t=actx.currentTime,o=actx.createOscillator(),l=actx.createOscillator(),lg=actx.createGain(),g=actx.createGain();o.type="triangle";o.frequency.setValueAtTime(340,t);o.frequency.exponentialRampToValueAtTime(190,t+.9);l.frequency.value=11;lg.gain.value=40;l.connect(lg);lg.connect(o.frequency);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.08,t+.08);g.gain.exponentialRampToValueAtTime(.0001,t+.95);o.connect(g);g.connect(master);o.start(t);l.start(t);o.stop(t+1);l.stop(t+1)}catch(e){}}
+// 矢が飛ぶ「シュッ」: 体が抜けていく動き(だんだん加速)にぴったり合わせて鳴らす。
+// 風切りノイズの音程と音量が速さに合わせて上がり続け、抜け切った瞬間に「スパッ」と切れる。
+// 毎回、音の高さ・鋭さ・重さ(ヘビの長さ)・左右の位置が少しずつ変わる。
+var nzBuf=null;
+function playWhoosh(sec,len,p0,p1){
+  if(!sndOn||!actx)return null;
+  try{
+    var t=actx.currentTime+0.01,tail=0.07,total=sec+tail,N=Math.max(24,Math.round(total*60)),i;
+    if(!nzBuf){nzBuf=actx.createBuffer(1,actx.sampleRate*1,actx.sampleRate);var d=nzBuf.getChannelData(0);for(i=0;i<d.length;i++)d[i]=Math.random()*2-1}
+    var j=0.85+Math.random()*0.3,q1=1.1+Math.random()*0.9,lo=650*j,hi=(3600+Math.random()*1800)*j;
+    var fc=new Float32Array(N),fw=new Float32Array(N),gc=new Float32Array(N);
+    for(i=0;i<N;i++){
+      var tau=total*i/(N-1),sp,env;
+      if(tau<=sec){var u=tau/sec,v=0.3+1.4*u;sp=u;env=Math.pow(v/1.7,2)}   // 動きの速さ(0.3→1.7)に比例
+      else{sp=1;env=Math.pow(1-(tau-sec)/tail,2)}                             // 抜けた瞬間にスパッと切る
+      fc[i]=lo+(hi-lo)*Math.pow(sp,1.2);fw[i]=fc[i]*1.5;gc[i]=env;
+    }
+    var out=actx.createGain(),dest=out;
+    out.connect(master);
+    var pan=null;
+    if(actx.createStereoPanner){pan=actx.createStereoPanner();pan.pan.setValueAtTime(p0||0,t);pan.pan.linearRampToValueAtTime(p1||0,t+sec);pan.connect(out);dest=pan}
+    var ns=actx.createBufferSource();ns.buffer=nzBuf;ns.loop=true;
+    function layer(node,gainK,curve){
+      var g=actx.createGain();g.gain.value=0;
+      var c=new Float32Array(N);for(var k=0;k<N;k++)c[k]=gc[k]*gainK;
+      g.gain.setValueCurveAtTime(c,t,total);
+      ns.connect(node);node.connect(g);g.connect(dest);
+    }
+    // 風を切る本体(帯域ノイズが上へ駆け上がる)
+    var bp=actx.createBiquadFilter();bp.type="bandpass";bp.Q.value=q1;bp.frequency.setValueCurveAtTime(fc,t,total);
+    layer(bp,1.6);
+    // 矢の「ヒュー」という細い笛のような鳴り(狭い帯域)
+    var bp2=actx.createBiquadFilter();bp2.type="bandpass";bp2.Q.value=9+Math.random()*5;bp2.frequency.setValueCurveAtTime(fw,t,total);
+    layer(bp2,1.0);
+    // 体の重み(長いヘビほど少し低い「ボッ」が加わる)
+    var lp=actx.createBiquadFilter();lp.type="lowpass";lp.frequency.value=500+Math.random()*400;
+    layer(lp,0.25+0.07*Math.min(len,8));
+    ns.start(t,Math.random()*0.9);ns.stop(t+total+0.05);
+    // 抜けた瞬間のキレのある「ッ」(高い帯域の一瞬のノイズ)
+    var n2=actx.createBufferSource();n2.buffer=nzBuf;
+    var hp=actx.createBiquadFilter();hp.type="highpass";hp.frequency.value=4000+Math.random()*1500;
+    var tg=actx.createGain();tg.gain.setValueAtTime(0.0001,t+sec);
+    tg.gain.exponentialRampToValueAtTime(0.5,t+sec+0.005);tg.gain.exponentialRampToValueAtTime(0.0001,t+sec+0.06);
+    n2.connect(hp);hp.connect(tg);tg.connect(dest);n2.start(t+sec,Math.random()*0.9);n2.stop(t+sec+0.08);
+    return {ns:ns,n2:n2,out:out};
+  }catch(e){return null}
+}
+// 途中で面が切り替わったときなど、鳴っている途中の音をすぐ止める
+function stopWhoosh(h){
+  if(!h||!actx)return;
+  try{var n=actx.currentTime;h.out.gain.setTargetAtTime(0,n,0.015);h.ns.stop(n+0.1);h.n2.stop(n+0.1)}catch(e){}
+}
 function markSnd(){var b=$("sndb");if(b)b.classList.toggle("on",sndOn)}
 function applyLang(){
   document.documentElement.lang=lang;
@@ -535,7 +603,7 @@ function tap(a,g){
     if(hearts<=0){busy=true;pend=setTimeout(function(){pend=null;over()},450)}
     return;
   }
-  playTap();playSlither();
+  playTap();
   a.gone=true;rebuildOcc();slide(a,g);
   say("");
   if(arrows.every(function(x){return x.gone})){busy=true;pend=setTimeout(function(){pend=null;clear()},1100)}
@@ -545,9 +613,11 @@ function slide(a,g){
   var d=DIRS[a.dir],hc=a.cells[a.cells.length-1],edge=(d[0]>0?COLS-hc[0]-.5:d[0]<0?hc[0]+.5:d[1]>0?ROWS-hc[1]-.5:hc[1]+.5)*S,ext=edge+(a.cells.length-1)*S+40;
   var P=a.path.slice(),h=P[P.length-1];P.push([h[0]+d[0]*ext,h[1]+d[1]*ext]);
   a.hit.style.display="none";
-  if(window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches){g.remove();return}
+  if(window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches){g.remove();setTimeout(function(){playWhoosh(0.22,a.cells.length,0,0)},90);return}
   var t0=null,dur=Math.min(2000,800+ext*.7);
+  var wh=playWhoosh(dur/1000,a.cells.length,Math.max(-.6,Math.min(.6,(hc[0]/COLS*2-1)*.5)),d[0]*.7);
   function step(ts){
+    if(!g.parentNode){stopWhoosh(wh);return}
     if(t0===null)t0=ts;
     var t=Math.min((ts-t0)/dur,1);
     snakeShape(a,P,ext*(0.3*t+0.7*t*t)+.01,4.5*Math.min(1,t*4),ts-t0);
