@@ -119,6 +119,13 @@ button:active{transform:translateY(3px);box-shadow:0 1px 0 #b8962e}
 #setp{overflow-y:auto;justify-content:safe center;scrollbar-width:none}
 #setp::-webkit-scrollbar{display:none}
 .langl{color:#c9c5de;font-size:14px;font-weight:700}
+.gear.qm{right:auto;left:14px;font-size:18px;font-weight:700;line-height:1}
+#helpp{position:fixed;border-radius:0;z-index:5;background:#0e0c16;color:#fff;overflow-y:auto;justify-content:safe center;scrollbar-width:none}
+#helpp::-webkit-scrollbar{display:none}
+#helpp h2{font-size:22px}
+.hbody{width:min(300px,100%);font-size:14px;color:#d6d2ea;line-height:1.8;text-align:left;margin:6px 0}
+.hdots{display:flex;gap:8px;margin:4px 0 8px}.hdots i{width:8px;height:8px;border-radius:50%;background:#3a3550}.hdots i.on{background:#ffe08a}
+.hnav{display:flex;gap:10px;width:min(260px,100%)}
 #setc{flex:none;padding:10px 26px}
 .ibtn{position:relative;width:62px;height:46px;padding:0;display:flex;align-items:center;justify-content:center;border-radius:14px;background:#221e32;border:2px solid var(--c);box-shadow:0 3px 0 #0a0910}
 .ibtn:nth-child(1){--c:#ffe08a}
@@ -139,6 +146,7 @@ button:active{transform:translateY(3px);box-shadow:0 1px 0 #b8962e}
 <body>
 <svg width="0" height="0" style="position:absolute;width:0;height:0" aria-hidden="true"><defs><symbol id="dr" viewBox="0 0 24 24"><path d="M14 14L20 20" stroke="#f1e6cf" stroke-width="3" stroke-linecap="round"/><circle cx="21" cy="18" r="2.3" fill="#f1e6cf"/><circle cx="18" cy="21" r="2.3" fill="#f1e6cf"/><ellipse cx="9.5" cy="9.5" rx="7.5" ry="6" transform="rotate(45 9.5 9.5)" fill="#e9965c"/><ellipse cx="7.5" cy="7" rx="3" ry="1.6" transform="rotate(45 7.5 7)" fill="#f6b98a"/></symbol><symbol id="bn" viewBox="0 0 24 24"><path d="M10 10L20 20" stroke="#6f6a8a" stroke-width="3" stroke-linecap="round"/><circle cx="21" cy="18" r="2.3" fill="#6f6a8a"/><circle cx="18" cy="21" r="2.3" fill="#6f6a8a"/><circle cx="8.5" cy="8.5" r="2.6" fill="#6f6a8a"/></symbol><symbol id="ms" viewBox="0 0 48 28"><path d="M4 22C12 22 12 8 22 8S34 22 41 15" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/><path d="M4 22C12 22 12 8 22 8S34 22 41 15" fill="none" stroke="#000" stroke-opacity=".22" stroke-width="2.4" stroke-dasharray="0.01 7" stroke-linecap="round"/><ellipse cx="43.5" cy="13.5" rx="5.6" ry="3.8" transform="rotate(-40 43.5 13.5)" fill="currentColor"/><circle cx="45.2" cy="11.8" r="1.2" fill="#1a1626"/></symbol></defs></svg>
 <div class="home on" id="home">
+  <button class="gear qm" id="helpb" aria-label="Help">?</button>
   <button class="gear" id="gearb" aria-label="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg></button>
   <div class="brand"><span style="color:#ffe08a;transform:rotate(-5deg)">A</span><span style="color:#9fd8ff;transform:rotate(3deg)">R</span><span style="color:#ffb8d1;transform:rotate(-3deg)">R</span><span style="color:#a8e6cf;transform:rotate(4deg)">O</span><span style="color:#c9b6ff;transform:rotate(-4deg)">L</span><span style="color:#ffd1a1;transform:rotate(3deg)">I</span><span style="color:#e3f5a8;transform:rotate(-3deg)">N</span><span style="color:#9fd8ff;transform:rotate(4deg)">G</span><span style="color:#ffb8d1;transform:rotate(-4deg)">S</span></div>
   <div class="hero">
@@ -174,9 +182,10 @@ button:active{transform:translateY(3px);box-shadow:0 1px 0 #b8962e}
     <div class="cover" id="cover"><h2 id="ct"></h2><div id="cstar"></div><div id="cs"></div><button id="cb"></button></div>
   </div></div>
   <div class="msg" id="msg"></div>
-  <div class="foot" id="foot"><button class="ibtn" id="hintb" aria-label="Hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg><span class="bdg" id="hintn">3</span></button><button class="ibtn" id="newb" aria-label="New board"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8M21 3v5h-5M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16M8 16H3v5"/></svg></button><button class="ibtn" id="homeb" aria-label="Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5M5 9.5V21h5v-6h4v6h5V9.5"/></svg></button></div>
+  <div class="foot" id="foot"><button class="ibtn" id="hintb" aria-label="Hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg></button><button class="ibtn" id="newb" aria-label="New board"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8M21 3v5h-5M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16M8 16H3v5"/></svg></button><button class="ibtn" id="homeb" aria-label="Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5M5 9.5V21h5v-6h4v6h5V9.5"/></svg></button></div>
 </div>
 <div class="cover" id="starp"><h2 id="sph"></h2><div id="starl"></div><div class="snote" id="snote"></div><button class="sm" id="spc">閉じる</button></div>
+<div class="cover" id="helpp"><h2 id="hph"></h2><div class="hbody" id="hbody"></div><div class="hdots" id="hdots"><i></i><i></i><i></i></div><div class="hnav"><button class="sm" id="hprev"></button><button class="sm" id="hnext"></button></div></div>
 <div class="cover" id="setp"><h2 id="seth"></h2><div class="langl" id="langl"></div><div class="langs"><button class="langb" data-g="ja"><i class="rd"></i>日本語</button><button class="langb" data-g="en"><i class="rd"></i>English</button><button class="langb" data-g="es"><i class="rd"></i>Español</button></div><div class="langs"><button class="sndb" id="sndb"><i class="rd"></i><span id="sndl"></span></button></div><button class="sm" id="setc"></button><a class="privl" id="privl" target="_blank" rel="noopener"></a></div>
 <div class="cover" id="picker"><h2 id="pkh"></h2><div class="chips" id="chips"></div><button class="sm" id="pkc">閉じる</button></div>
 <script>
@@ -188,33 +197,38 @@ var TOTAL=100,level=1,arrows=[],occ={},busy=false,hints=3,maxLevel=1,stars={},pe
 var WN=["HATCHLING","SLITHER","TANGLED","COILED","BURROW","VIPER NEST","MOONLIT","TWISTED","BIG BOA","KING COBRA"];
 var I18N={
 ja:{start:"スタート",levels:"面を選ぶ",pickT:"面を選ぶ",starsT:"集めた🍗",close:"閉じる",home:"ホーム",newb:"盤面を変える",
-hintF:function(n){return "手がかり("+n+")"},chapR:function(n){return "第"+n+"章"},chapH:function(n,m){return "第"+n+"章 "+m},lvlF:function(n){return "第"+n+"面"},
+hintF:function(n){return "手がかり"},chapR:function(n){return "第"+n+"章"},chapH:function(n,m){return "第"+n+"章 "+m},lvlF:function(n){return "第"+n+"面"},
 unit:"面",ofT:"全100面中",nextF:function(n){return "次の章まで あと "+n+" 面"},allDone:"全面クリアしました",
 tapMsg:"へびをタップすると、頭の向きに抜けます",block:"ほかのへびが邪魔をしています",hintMsg:"光っているへびは、抜けます",loading:"準備中…",
-note:"1つの章は10面です。命の🍗は次の面にも引き継がれ、ミスすると1つ減ります(ミスなしでクリアすると1つ回復)。<br>ミスが少ないほど、1面で最大3つの🍗を集められます(合計300個)。やり直して増やすこともできます。",
+note:"ミスなしで3つ、ミス1回で2つ、ミス2回以上で1つ。1面で最大3つ(合計300個)集められます。<br>命とは別のもので、減ることはありません。やり直して増やすこともできます。<br>命のルールは、ホームの?ボタンで見られます。",
 settings:"設定",priv:"プライバシーポリシー",langL:"言語",perfect:"PERFECT!",clearF:function(n){return "第"+n+"面 クリア"},chDoneF:function(n,m){return "第"+n+"章 "+m+" 完了!"},
-nextLv:"次の面へ",allT:"全面クリア!",allSF:function(t){return "全100面を抜けました\n集めた🍗 "+t+" / 300"},sorry:"おしい!",sorryS:"命がなくなりました。この面をやり直します\n(この面でもらえる🍗は1つになります)",healF:"命が1つ回復!",lifeMsg:"命の🍗は、次の面にも引き継がれます",retry:"もう一度",
+nextLv:"次の面へ",allT:"全面クリア!",allSF:function(t){return "全100面を抜けました\n集めた🍗 "+t+" / 300"},sorry:"おしい!",sorryS:"命がなくなりました。\nこの章の最初の面からやり直します",healF:"命が1つ回復!",lifeMsg:"命の🍗は、次の面にも引き継がれます",retry:"もう一度",
 rowF:function(n,m){return "第"+n+"章 "+m},
 praise:[["いい調子!","ナイス!","スムーズ!","その調子!"],["さすが!","冴えてる!","お見事!","ナイスプレイ!"],["すごい!","強い!","読みが鋭い!","やるね!"],["達人級!","神ってる!","最強!","伝説!"]]},
 en:{start:"START",levels:"Levels",pickT:"Select Level",starsT:"Collected 🍗",close:"Close",home:"Home",newb:"New board",
-hintF:function(n){return "Hint ("+n+")"},chapR:function(n){return "CHAPTER "+n},chapH:function(n,m){return "Chapter "+n+" · "+m},lvlF:function(n){return "Level "+n},
+hintF:function(n){return "Hint"},chapR:function(n){return "CHAPTER "+n},chapH:function(n,m){return "Chapter "+n+" · "+m},lvlF:function(n){return "Level "+n},
 unit:"",ofT:"of 100 levels",nextF:function(n){return n+(n===1?" level":" levels")+" to next chapter"},allDone:"All levels cleared!",
 tapMsg:"Tap a snake to slide it out the way its head points",block:"Another snake is in the way",hintMsg:"The glowing snake can slide out",loading:"Loading…",
-note:"Each chapter has 10 levels. Your 🍗 lives carry over to the next level and drop by 1 with each mistake (a mistake-free clear restores 1).<br>The fewer mistakes, the more 🍗 you collect: up to 3 per level, 300 in total. Replay levels to earn more.",
+note:"3 for no mistakes, 2 for one mistake, 1 for two or more: up to 3 per level, 300 in total.<br>They are separate from lives and never go down. Replay levels to earn more.<br>For the lives rules, tap the ? button on the home screen.",
 settings:"Settings",priv:"Privacy Policy",langL:"Language",perfect:"PERFECT!",clearF:function(n){return "Level "+n+" clear"},chDoneF:function(n,m){return "Chapter "+n+" "+m+" complete!"},
-nextLv:"Next level",allT:"All Clear!",allSF:function(t){return "You cleared all 100 levels\n🍗 collected "+t+" / 300"},sorry:"So close!",sorryS:"Out of lives. Retry this level.\n(This level will give 1 🍗)",healF:"+1 life!",lifeMsg:"Your 🍗 lives carry over to the next level",retry:"Retry",
+nextLv:"Next level",allT:"All Clear!",allSF:function(t){return "You cleared all 100 levels\n🍗 collected "+t+" / 300"},sorry:"So close!",sorryS:"Out of lives.\nRestart from the first level of this chapter.",healF:"+1 life!",lifeMsg:"Your 🍗 lives carry over to the next level",retry:"Retry",
 rowF:function(n,m){return "Ch. "+n+" "+m},
 praise:[["Nice!","Smooth!","Good start!","Keep going!"],["Sharp!","Well played!","Great job!","Clean!"],["Awesome!","Brilliant!","Sharp mind!","Impressive!"],["Master!","Legendary!","Unstoppable!","Genius!"]]},
 es:{start:"JUGAR",levels:"Niveles",pickT:"Elegir nivel",starsT:"🍗 recogidos",close:"Cerrar",home:"Inicio",newb:"Nuevo tablero",
-hintF:function(n){return "Pista ("+n+")"},chapR:function(n){return "CAPÍTULO "+n},chapH:function(n,m){return "Capítulo "+n+" · "+m},lvlF:function(n){return "Nivel "+n},
+hintF:function(n){return "Pista"},chapR:function(n){return "CAPÍTULO "+n},chapH:function(n,m){return "Capítulo "+n+" · "+m},lvlF:function(n){return "Nivel "+n},
 unit:"",ofT:"de 100 niveles",nextF:function(n){return "Próximo capítulo en "+n+(n===1?" nivel":" niveles")},allDone:"¡Todos los niveles superados!",
 tapMsg:"Toca una serpiente para sacarla hacia donde apunta su cabeza",block:"Otra serpiente está bloqueando",hintMsg:"La serpiente brillante puede salir",loading:"Cargando…",
-note:"Cada capítulo tiene 10 niveles. Tus 🍗 de vida pasan al siguiente nivel y bajan 1 con cada error (un nivel sin errores devuelve 1).<br>Cuantos menos errores, más 🍗 consigues: hasta 3 por nivel, 300 en total. Repite niveles para ganar más.",
+note:"3 sin errores, 2 con un error, 1 con dos o más: hasta 3 por nivel, 300 en total.<br>Son independientes de las vidas y nunca bajan. Repite niveles para ganar más.<br>Las reglas de las vidas están en el botón ? de la pantalla de inicio.",
 settings:"Ajustes",priv:"Política de privacidad",langL:"Idioma",perfect:"¡PERFECTO!",clearF:function(n){return "Nivel "+n+" superado"},chDoneF:function(n,m){return "¡Capítulo "+n+" "+m+" completado!"},
-nextLv:"Siguiente nivel",allT:"¡Todo superado!",allSF:function(t){return "Superaste los 100 niveles\n🍗 recogidos "+t+" / 300"},sorry:"¡Casi!",sorryS:"Sin vidas. Reintenta este nivel.\n(Este nivel dará 1 🍗)",healF:"¡+1 vida!",lifeMsg:"Tus 🍗 de vida pasan al siguiente nivel",retry:"Reintentar",
+nextLv:"Siguiente nivel",allT:"¡Todo superado!",allSF:function(t){return "Superaste los 100 niveles\n🍗 recogidos "+t+" / 300"},sorry:"¡Casi!",sorryS:"Sin vidas.\nReinicias desde el primer nivel de este capítulo.",healF:"¡+1 vida!",lifeMsg:"Tus 🍗 de vida pasan al siguiente nivel",retry:"Reintentar",
 rowF:function(n,m){return "Cap. "+n+" "+m},
 praise:[["¡Bien!","¡Genial!","¡Buen inicio!","¡Sigue así!"],["¡Qué ojo!","¡Bien jugado!","¡Excelente!","¡Limpio!"],["¡Increíble!","¡Brillante!","¡Mente aguda!","¡Impresionante!"],["¡Maestro!","¡Legendario!","¡Imparable!","¡Genio!"]]}
 };
+I18N.ja.noLast="最後の🍗では使えません";I18N.en.noLast="Not available on your last 🍗";I18N.es.noLast="No disponible con tu última 🍗";
+I18N.ja.helpPrev="戻る";I18N.ja.helpNext="次へ";I18N.ja.helpP=[["あそびかた","へびをタップすると、頭の向きにするっと抜けます。<br>ほかのへびが前をふさいでいると抜けられず、ミスになります。<br>すべてのへびを抜けさせるとクリアです。<br><br>手がかり(💡):抜けられるへびが光ります。<br>盤面を変える(🔄):盤面を新しく作り直します。<br>どちらも使うと🍗が1つ減ります。"],["命の🍗","命の🍗は最大3個です。章の最初の面で3個になり、同じ章のあいだは次の面にも引き継がれます。<br><br>ミスをすると1つ減ります。手がかり(💡)や盤面を変える(🔄)を使っても1つ減ります。<br>ミスなしでクリアすると1つ回復します(最大3個まで)。<br><br>最後の1個になると、手がかり(💡)と盤面を変える(🔄)は使えません。"],["集めた🍗とやり直し","命が0になると、この章の最初の面からやり直しです。命は3個に戻ります(集めた🍗は減りません)。<br><br>集めた🍗はクリアの成績です。ミスなしで3つ、ミス1回で2つ、ミス2回以上で1つ(合計300個)。命とは別のもので、減ることはありません。<br>やり直して増やすこともできます。"]];
+I18N.en.helpPrev="Back";I18N.en.helpNext="Next";I18N.en.helpP=[["How to play","Tap a snake and it slides out the way its head points.<br>If another snake is in the way, it cannot move, and that counts as a mistake.<br>Slide out every snake to clear the level.<br><br>Hint (💡): makes a snake that can slide out glow.<br>New board (🔄): builds a fresh board.<br>Each costs 1 🍗."],["Lives 🍗","You have up to 3 lives 🍗. They reset to 3 at the start of each chapter and carry over to the next level within the chapter.<br><br>Each mistake costs 1. Using a hint (💡) or changing the board (🔄) also costs 1.<br>Clearing a level with no mistakes restores 1 (never above 3).<br><br>When you are down to your last one, hints (💡) and new boards (🔄) are locked."],["Collected 🍗 and restarts","At 0 lives, you restart from the first level of the chapter with 3 lives (collected 🍗 are kept).<br><br>Collected 🍗 are your clear rating: 3 for no mistakes, 2 for one mistake, 1 for two or more (300 in total). They are separate from lives and never go down.<br>Replay levels to earn more."]];
+I18N.es.helpPrev="Atrás";I18N.es.helpNext="Siguiente";I18N.es.helpP=[["Cómo jugar","Toca una serpiente y saldrá hacia donde apunta su cabeza.<br>Si otra serpiente la bloquea, no se mueve y cuenta como error.<br>Saca todas las serpientes para superar el nivel.<br><br>Pista (💡): ilumina una serpiente que puede salir.<br>Nuevo tablero (🔄): crea un tablero nuevo.<br>Cada uno cuesta 1 🍗."],["Vidas 🍗","Tienes hasta 3 vidas 🍗. Vuelven a 3 al empezar cada capítulo y pasan al siguiente nivel dentro del capítulo.<br><br>Cada error cuesta 1. Usar una pista (💡) o cambiar el tablero (🔄) también cuesta 1.<br>Superar un nivel sin errores devuelve 1 (nunca más de 3).<br><br>Cuando te queda solo una, no puedes usar pistas (💡) ni cambiar el tablero (🔄)."],["🍗 recogidos y reintentos","Al llegar a 0 vidas, reinicias desde el primer nivel del capítulo con 3 vidas (los 🍗 recogidos se conservan).<br><br>Los 🍗 recogidos son tu calificación: 3 sin errores, 2 con un error, 1 con dos o más (300 en total). Son independientes de las vidas y nunca bajan.<br>Repite niveles para ganar más."]];
+I18N.ja.help="遊び方";I18N.en.help="How to play";I18N.es.help="Cómo jugar";
 I18N.ja.soundL="効果音";I18N.en.soundL="Sound effects";I18N.es.soundL="Efectos de sonido";
 var PRIV_BASE="https://lourdesdeux-ctrl.github.io/arrolings-privacy/";
 var lang=(function(){var l=(navigator.language||"en").toLowerCase(),r=l.indexOf("ja")===0?"ja":l.indexOf("es")===0?"es":"en";try{var sv=localStorage.getItem("arrow-lang");if(sv&&I18N[sv])r=sv}catch(e){}return r})();
@@ -357,7 +371,7 @@ function applyLang(){
   $("hsub").textContent=tr("ofT");$("hu").textContent=tr("unit");
   $("pkh").textContent=tr("pickT");$("sph").textContent=tr("starsT");$("snote").innerHTML=tr("note");
   $("pkc").textContent=tr("close");$("spc").textContent=tr("close");$("setc").textContent=tr("close");
-  $("newb").setAttribute("aria-label",tr("newb"));$("homeb").setAttribute("aria-label",tr("home"));
+  $("helpb").setAttribute("aria-label",tr("help"));$("newb").setAttribute("aria-label",tr("newb"));$("homeb").setAttribute("aria-label",tr("home"));
   $("seth").textContent=tr("settings");$("langl").textContent=tr("langL");
   $("privl").textContent=tr("priv");$("privl").href=PRIV_BASE+"privacy-"+lang+".html";
   $("sndl").textContent=tr("soundL");markSnd();
@@ -378,8 +392,8 @@ function buildRing(){
 }
 try{maxLevel=parseInt(localStorage.getItem("arrow-maxlevel")||"1",10)||1}catch(e){}
 try{stars=JSON.parse(localStorage.getItem("arrow-stars")||"{}")||{}}catch(e){stars={}}
-// 命(🍗): 章の中で引き継ぐ。章の最初の面で満タン(MAXL)、ミスで減る。ミスなしクリアで1つ回復。
-var MAXL=5,lives=MAXL,mist=0,failed=false,lifeMap={};
+// 命(🍗): 最大3個。章の中で引き継ぐ。章の最初の面で3個、ミス・手がかり(💡)・盤面を変える(🔄)で1つ減る。ミスなしクリアで1つ回復(最大3個)。
+var MAXL=3,lives=MAXL,mist=0,failed=false,lifeMap={};
 try{lifeMap=JSON.parse(localStorage.getItem("arrow-lives")||"{}")||{}}catch(e){lifeMap={}}
 function chOf(l){return Math.ceil(l/10)}
 function saveLives(){lifeMap[chOf(level)]=lives;try{localStorage.setItem("arrow-lives",JSON.stringify(lifeMap))}catch(e){}}
@@ -600,8 +614,14 @@ function blocked(a){
 function hud(){
   $("lvb").textContent=tr("lvlF",level);$("wd").textContent=tr("chapH",Math.ceil(level/10),WN[Math.ceil(level/10)-1]);
   $("hp").innerHTML=foodHTML(lives,MAXL);
+  $("hintb").classList.toggle("dim",lives<=1);$("newb").classList.toggle("dim",lives<=1);
 }
 function say(t){$("msg").textContent=t}
+// 💡/🔄: 使うと命の🍗が1つ減る。最後の1個のときは使えない(押すと理由を表示)。
+function payLife(){
+  if(lives<=1){say(tr("noLast"));return false}
+  lives--;saveLives();hud();return true;
+}
 function tap(a,g){
   if(busy||a.gone)return;
   if(blocked(a)){
@@ -634,11 +654,12 @@ function slide(a,g){
   }
   requestAnimationFrame(step);
 }
-function updHint(){$("hintn").textContent=hints;$("hintb").classList.toggle("dim",hints<=0);$("hintb").setAttribute("aria-label",tr("hintF",hints))}
+function updHint(){$("hintb").setAttribute("aria-label",tr("hintF"))}
 function hint(){
-  if(busy||hints<=0)return;
+  if(busy)return;
   var c=arrows.filter(function(a){return !a.gone&&!blocked(a)});
   if(!c.length)return;
+  if(!payLife())return;
   hints--;updHint();playHint();
   var a=c[rnd(c.length)];
   a.node.classList.remove("hint");void a.node.getBoundingClientRect();a.node.classList.add("hint");
@@ -669,8 +690,8 @@ function clear(){
   if(healed)sub+="\n"+tr("healF");
   cover(ttl,sub,tr("nextLv"),function(){level++;start("new")},st);
 }
-// 命が尽きたら、この面をやり直し(命は3つで再開。この面でもらえる🍗は1つだけ)
-function over(){failed=true;lives=3;saveLives();cover(tr("sorry"),tr("sorryS"),tr("retry"),function(){start("retry")},foodHTML(0,3))}
+// 命が尽きたら、この章の最初の面からやり直し(命は3個で再開)
+function over(){lives=MAXL;level=(chOf(level)-1)*10+1;saveLives();cover(tr("sorry"),tr("sorryS"),tr("retry"),function(){start("new")},foodHTML(0,3))}
 function stageBox(){
   var g=$("game"),cs=getComputedStyle(g);
   return [g.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight),
@@ -740,13 +761,24 @@ $("pickb").onclick=openPicker;
 $("starb").onclick=openStars;
 $("spc").onclick=function(){$("starp").classList.remove("on")};
 $("hintb").onclick=function(){if(idle())hint()};
-$("newb").onclick=function(){if(idle())start("board")};
+$("newb").onclick=function(){if(idle()&&!busy&&payLife())start("board")};
 $("homeb").onclick=function(){if(pend||$("picker").classList.contains("on")||$("starp").classList.contains("on")||$("setp").classList.contains("on"))return;showHome()};
 $("pkc").onclick=function(){$("picker").classList.remove("on")};
 $("chips").addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-l]"),l=b&&b.getAttribute("data-l");if(l){$("picker").classList.remove("on");openGame(parseInt(l,10))}});
 window.addEventListener("resize",function(){if($("game").classList.contains("on"))fit()});
 $("gearb").onclick=function(){markLang();$("setp").classList.add("on")};
 $("setc").onclick=function(){$("setp").classList.remove("on")};
+var hpg=0;
+function renderHelp(){
+  var P=tr("helpP"),i=hpg;
+  $("hph").textContent=P[i][0];$("hbody").innerHTML=P[i][1];
+  Array.prototype.forEach.call($("hdots").children,function(d,k){d.classList.toggle("on",k===i)});
+  $("hprev").textContent=tr("helpPrev");$("hprev").style.visibility=i===0?"hidden":"visible";
+  $("hnext").textContent=i===P.length-1?tr("close"):tr("helpNext");
+}
+$("helpb").onclick=function(){hpg=0;renderHelp();$("helpp").classList.add("on")};
+$("hprev").onclick=function(){if(hpg>0){hpg--;renderHelp()}};
+$("hnext").onclick=function(){if(hpg>=tr("helpP").length-1)$("helpp").classList.remove("on");else{hpg++;renderHelp()}};
 Array.prototype.forEach.call(document.querySelectorAll(".langb"),function(b){b.onclick=function(){lang=b.getAttribute("data-g");try{localStorage.setItem("arrow-lang",lang)}catch(e){}applyLang();markLang();showHome()}});
 applyLang();markLang();
 // 最初のタップで音を解禁(スマホは操作の後でないと鳴らせないため)。ボタン類にもタップ音
